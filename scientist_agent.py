@@ -5,6 +5,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import re
 import secrets
 import socket
@@ -20,7 +21,7 @@ from urllib.parse import urlparse
 from scientist_core import Plan, evaluation_inputs, export_run, read_bounded, read_table, run_experiment, sha256, split_data, table_bytes
 from scientist_registry import reserve_external
 
-RUNTIME = Path(r"D:\AI-Scientist-Runtime")
+RUNTIME = Path(os.environ.get("AI_SCIENTIST_RUNTIME", r"D:\AI-Scientist-Runtime")).expanduser()
 SERVER = RUNTIME / "llama" / "llama-server.exe"
 MODEL = RUNTIME / "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 MODEL_SHA = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"

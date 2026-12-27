@@ -2,7 +2,7 @@
 
 A local, agent-assisted machine learning research workbench that converts a research goal and labelled tabular data into a tested model, research report, and reproducible Python recipe.
 
-**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core ML engine, AI research orchestration, dashboards and automated tests are now included. The detailed setup and validation guide will follow in the final publication stage.
+**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository contains the advanced v3.1 research lab, earlier workbench, automated tests, public sample data and reproducibility guides.
 
 ## What it does
 
@@ -29,7 +29,7 @@ The system never executes arbitrary model-generated Python. It supports bounded 
 | Pen-based handwritten digits | Publisher-defined writer-separated test, v3.0 | 97.31% accuracy |
 | Synthetic nonlinear regression | Separate synthetic test, v3.1 | MAE 0.1396 |
 
-**86 automated tests passed** after adding goal/dataset alignment checks. The results describe the tested data and protocols, not guaranteed real-world performance or state-of-the-art claims.
+**87 automated tests passed** after adding goal/dataset alignment checks and configurable runtime setup. The results describe the tested data and protocols, not guaranteed real-world performance or state-of-the-art claims.
 
 ## Quick start (Windows, Python 3.12)
 
@@ -43,7 +43,7 @@ Clone the repository and install the tested direct dependencies in a virtual env
 
 Open http://127.0.0.1:8503 on the same computer. Choose a research goal and matching public dataset or upload a rights-cleared labelled CSV. Confirm the data and public search inputs, then start the experiment.
 
-The dashboard can run without a local Qwen checkpoint by using an explicitly labelled deterministic fallback. If the local model is not installed, turn off the Qwen option. The agent-enabled runtime setup will be documented in the final publication stage. Dependency versions were tested on the original development machine; a fresh installation is not yet independently verified.
+The dashboard can run without a local Qwen checkpoint by using an explicitly labelled deterministic fallback. If the local model is not installed, turn off the Qwen option. See [SETUP.md](SETUP.md) for the optional local Qwen runtime, pinned downloads and benchmark commands. Dependency versions were tested on the original development machine; a fresh installation is not yet independently verified.
 
 
 ## Automated tests
@@ -52,12 +52,25 @@ After installing the dependencies, run the offline test suite from the repositor
 
     .\.venv\Scripts\python.exe -B -m unittest discover -v
 
-All 86 tests passed on the development laptop. The tests cover preprocessing and leakage controls, dataset discovery validation, bounded agent plans, model export and external evaluation reuse, generated recipe refit, and Streamlit dashboard interactions. The two included public fixtures are documented in [DATASETS.md](DATASETS.md).
+All 87 tests passed on the development laptop. The tests cover preprocessing and leakage controls, dataset discovery validation, bounded agent plans, model export and external evaluation reuse, generated recipe refit, and Streamlit dashboard interactions. The two included public fixtures are documented in [DATASETS.md](DATASETS.md).
 
 
 ## Technologies
 
-Python 3.12, scikit-learn, pandas, NumPy, Streamlit, locally hosted Qwen and llama.cpp. No new paid service or GPU rental was used. Source and setup details will be included in subsequent commits.
+Python 3.12, scikit-learn, pandas, NumPy, Streamlit, locally hosted Qwen and llama.cpp. No new paid service or GPU rental was used. The local Qwen runtime is optional and does not use paid APIs.
+
+## Documentation and benchmark scripts
+
+- [SETUP.md](SETUP.md): installation, optional local AI runtime, checksums and CLI examples.
+- [ADVANCED_RESEARCH_LAB.md](ADVANCED_RESEARCH_LAB.md): advanced architecture and workflow.
+- [CROSS_DOMAIN_VALIDATION.md](CROSS_DOMAIN_VALIDATION.md): varied experiments, errors, metrics and limitations.
+- [RESEARCH_WORKBENCH.md](RESEARCH_WORKBENCH.md): earlier v2 workbench.
+- [VALIDATION.md](VALIDATION.md): historical v2 validation details.
+- [DATASETS.md](DATASETS.md): public fixture attribution.
+- [PROTOTYPE_GUIDE.md](PROTOTYPE_GUIDE.md): historical initial prototype instructions.
+- [COSTS.md](COSTS.md): initial free-resource cost notes.
+
+Benchmark scripts are included for reproducibility. Historical generated run artifacts are not distributed; run the scripts to generate your own local results.
 
 ## Project scope and data handling
 

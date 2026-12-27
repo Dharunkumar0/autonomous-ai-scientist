@@ -134,6 +134,18 @@ class DataTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_runtime_environment_override(self):
+        import os, subprocess, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            out = subprocess.run([sys.executable, "-B", "-c",
+                "from scientist_agent import RUNTIME, SERVER, MODEL; import json; print(json.dumps([str(RUNTIME),str(SERVER),str(MODEL)]))"],
+                env=dict(os.environ, AI_SCIENTIST_RUNTIME=tmp),
+                cwd=Path(__file__).resolve().parent, capture_output=True, text=True, check=True, timeout=30)
+            paths = json.loads(out.stdout)
+            self.assertEqual(Path(paths[0]), Path(tmp))
+            self.assertEqual(Path(paths[1]), Path(tmp) / "llama" / "llama-server.exe")
+            self.assertEqual(Path(paths[2]), Path(tmp) / "qwen2.5-1.5b-instruct-q4_k_m.gguf")
+
     def test_explicit_metric_is_preserved_on_fallback(self):
         self.assertEqual(plan_agent("maximize accuracy", "classification")[0].metric, "accuracy")
         self.assertEqual(plan_agent("minimize RMSE", "regression")[0].metric, "rmse")
