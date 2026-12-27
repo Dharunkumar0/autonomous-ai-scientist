@@ -1,0 +1,30 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local experiment artifacts and downloadable models
+research_runs/
+*.joblib
+*.gguf
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.log
+*.part
+results.json
+*_results*.json
+cross_domain_validation_*.json
+review.md
+
+# Local credentials, editor and operating-system files
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+.vscode/
+.DS_Store
+Thumbs.db
