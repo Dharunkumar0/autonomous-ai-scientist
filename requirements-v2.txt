@@ -1,0 +1,6 @@
+# Direct dependencies verified on Python 3.12.9 (Windows). Transitive dependencies are not locked.
+numpy==2.3.5
+pandas==3.0.2
+scikit-learn==1.8.0
+streamlit==1.53.1
+joblib==1.5.1

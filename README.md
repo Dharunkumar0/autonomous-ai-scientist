@@ -2,7 +2,7 @@
 
 A local, agent-assisted machine learning research workbench that converts a research goal and labelled tabular data into a tested model, research report, and reproducible Python recipe.
 
-**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages; the source code, tests, and full setup guide will follow as separate commits.
+**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core machine learning engine is now included; the agent orchestration, dashboard, tests, and full setup guide will follow as separate commits.
 
 ## What it does
 
