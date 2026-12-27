@@ -2,7 +2,7 @@
 
 A local, agent-assisted machine learning research workbench that converts a research goal and labelled tabular data into a tested model, research report, and reproducible Python recipe.
 
-**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core ML engine, AI research orchestration, and dashboards are now included. Tests and the detailed setup and validation guide will follow as separate commits.
+**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core ML engine, AI research orchestration, dashboards and automated tests are now included. The detailed setup and validation guide will follow in the final publication stage.
 
 ## What it does
 
@@ -44,6 +44,15 @@ Clone the repository and install the tested direct dependencies in a virtual env
 Open http://127.0.0.1:8503 on the same computer. Choose a research goal and matching public dataset or upload a rights-cleared labelled CSV. Confirm the data and public search inputs, then start the experiment.
 
 The dashboard can run without a local Qwen checkpoint by using an explicitly labelled deterministic fallback. If the local model is not installed, turn off the Qwen option. The agent-enabled runtime setup will be documented in the final publication stage. Dependency versions were tested on the original development machine; a fresh installation is not yet independently verified.
+
+
+## Automated tests
+
+After installing the dependencies, run the offline test suite from the repository root:
+
+    .\.venv\Scripts\python.exe -B -m unittest discover -v
+
+All 86 tests passed on the development laptop. The tests cover preprocessing and leakage controls, dataset discovery validation, bounded agent plans, model export and external evaluation reuse, generated recipe refit, and Streamlit dashboard interactions. The two included public fixtures are documented in [DATASETS.md](DATASETS.md).
 
 
 ## Technologies
