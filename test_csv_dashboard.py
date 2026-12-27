@@ -90,15 +90,34 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(means, {"logistic": 0.95833333, "forest": 1.0})
 
 
+def report_fixture(mode):
+    """Self-contained UI report fixtures, not evidence of independent model quality."""
+    common = {"dataset": "iris_sample.csv", "target": "target", "rows": 150,
+              "seed": 42, "train_rows": 120, "test_rows": 30}
+    if mode == "baseline":
+        return {**common,
+                "input_sha256": hashlib.sha256((csv_dashboard.ROOT / "iris_sample.csv").read_bytes()).hexdigest(),
+                "cv_accuracy_mean": {"dummy": 1 / 3, "logistic": 23 / 24, "forest": 0.95},
+                "selected_model": "logistic", "test_accuracy": 28 / 30, "test_macro_f1": 28 / 30}
+    if mode == "adaptive":
+        folds = {"dummy": [1 / 3] * 5,
+                 "logistic": [23/24, 1, 23/24, 23/24, 22/24],
+                 "forest": [23/24, 1, 23/24, 23/24, 22/24],
+                 "logistic_low": [23/24, 22/24, 20/24, 22/24, 23/24],
+                 "logistic_high": [1, 1, 23/24, 23/24, 22/24]}
+        return {**common, "refined_family": "logistic", "selected_model": "logistic_high",
+                "cv_scores": {name: {"mean": sum(values)/len(values), "folds": values}
+                              for name, values in folds.items()},
+                "refinements": ["logistic_low", "logistic_high"], "test_accuracy": 1.0, "test_macro_f1": 1.0}
+    raise ValueError("Unknown fixture mode")
+
+
 class MarkdownReportTests(unittest.TestCase):
-    def read_example(self, filename):
-        return json.loads((csv_dashboard.ROOT / filename).read_text(encoding="utf-8"))
 
     def test_versions_come_only_from_the_saved_result(self):
-        for mode, filename in (("baseline", "dashboard_iris_results.json"),
-                               ("adaptive", "adaptive_iris_results.json")):
+        for mode in ("baseline", "adaptive"):
             with self.subTest(mode=mode):
-                report = self.read_example(filename)
+                report = report_fixture(mode)
                 self.assertNotIn("## Runtime versions", csv_dashboard.render_markdown(report, mode))
                 report["runtime_versions"] = {
                     "pandas": "2.2.1", "scikit-learn": "1.6.0", "numpy": "2.1.0", "python": "3.12.1",
@@ -113,7 +132,7 @@ class MarkdownReportTests(unittest.TestCase):
                 self.assertIn("NumPy: Unavailable", partial)
 
     def test_baseline_report_is_deterministic_and_preserves_result(self):
-        report = self.read_example("dashboard_iris_results.json")
+        report = report_fixture("baseline")
         before = json.dumps(report)
         text = csv_dashboard.render_markdown(report, "baseline")
         self.assertEqual(text, csv_dashboard.render_markdown(json.loads(before), "baseline"))
@@ -131,7 +150,7 @@ class MarkdownReportTests(unittest.TestCase):
         self.assertNotIn("Round 2", text)
 
     def test_adaptive_rounds_and_missing_provenance(self):
-        report = self.read_example("adaptive_iris_results.json")
+        report = report_fixture("adaptive")
         text = csv_dashboard.render_markdown(report, "adaptive")
         first, second = text.split("### Round 2")
         self.assertIn("Mode: Adaptive search", first)
@@ -146,7 +165,7 @@ class MarkdownReportTests(unittest.TestCase):
         self.assertIn(report["input_sha256"], csv_dashboard.render_markdown(report, "adaptive"))
 
     def test_untrusted_fields_cannot_add_markup_or_table_cells(self):
-        report = self.read_example("dashboard_iris_results.json")
+        report = report_fixture("baseline")
         report.update(dataset="<img src=x>.csv", target="a\r\n# injected [x](url) &copy;",
                       selected_model="__bold__")
         report["cv_accuracy_mean"] = {"a|b`c\n*bad*": 0.0}
@@ -223,10 +242,9 @@ class DashboardModeTests(unittest.TestCase):
     def test_downloads_use_existing_session_result_without_running(self):
         self.ui.button.return_value = False
         self.ui.radio.return_value = "adaptive"
-        raw = (csv_dashboard.ROOT / "adaptive_iris_results.json").read_text(encoding="utf-8")
+        raw = json.dumps(report_fixture("adaptive"))
         self.ui.session_state["csv_result"] = raw
         csv_dashboard.show_csv_experiment()
         self.runner.assert_not_called()
         self.assertEqual(self.ui.download_button.call_count, 2)
         self.assertEqual(self.ui.session_state["csv_result"], raw)
-        

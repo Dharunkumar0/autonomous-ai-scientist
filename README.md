@@ -52,7 +52,7 @@ After installing the dependencies, run the offline test suite from the repositor
 
     .\.venv\Scripts\python.exe -B -m unittest discover -v
 
-All 87 tests passed on the development laptop. The tests cover preprocessing and leakage controls, dataset discovery validation, bounded agent plans, model export and external evaluation reuse, generated recipe refit, and Streamlit dashboard interactions. The two included public fixtures are documented in [DATASETS.md](DATASETS.md).
+All 87 tests passed on the development laptop. The tests cover preprocessing and leakage controls, dataset discovery validation, bounded agent plans, model export and external evaluation reuse, generated recipe refit, and Streamlit dashboard interactions. The suite does not require any prior generated reports. The two included public data fixtures are documented in [DATASETS.md](DATASETS.md).
 
 
 ## Technologies
