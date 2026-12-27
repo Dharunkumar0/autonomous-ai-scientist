@@ -2,7 +2,7 @@
 
 A local, agent-assisted machine learning research workbench that converts a research goal and labelled tabular data into a tested model, research report, and reproducible Python recipe.
 
-**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core ML engine and AI research orchestration are now included. The dashboard, tests, and full setup guide will follow as separate commits.
+**Portfolio project by Dharun Kumar.** Developed with AI-assisted engineering and tested on a local Windows laptop. This repository is being published in stages. The core ML engine, AI research orchestration, and dashboards are now included. Tests and the detailed setup and validation guide will follow as separate commits.
 
 ## What it does
 
@@ -30,6 +30,21 @@ The system never executes arbitrary model-generated Python. It supports bounded 
 | Synthetic nonlinear regression | Separate synthetic test, v3.1 | MAE 0.1396 |
 
 **86 automated tests passed** after adding goal/dataset alignment checks. The results describe the tested data and protocols, not guaranteed real-world performance or state-of-the-art claims.
+
+## Quick start (Windows, Python 3.12)
+
+Clone the repository and install the tested direct dependencies in a virtual environment:
+
+    git clone https://github.com/Dharunkumar0/autonomous-ai-scientist.git
+    cd autonomous-ai-scientist
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt
+    .\.venv\Scripts\python.exe -m streamlit run scientist_lab_app.py --server.address 127.0.0.1 --server.port 8503 --server.headless true --browser.gatherUsageStats false
+
+Open http://127.0.0.1:8503 on the same computer. Choose a research goal and matching public dataset or upload a rights-cleared labelled CSV. Confirm the data and public search inputs, then start the experiment.
+
+The dashboard can run without a local Qwen checkpoint by using an explicitly labelled deterministic fallback. If the local model is not installed, turn off the Qwen option. The agent-enabled runtime setup will be documented in the final publication stage. Dependency versions were tested on the original development machine; a fresh installation is not yet independently verified.
+
 
 ## Technologies
 
